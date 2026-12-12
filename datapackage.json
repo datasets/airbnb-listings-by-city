@@ -1,7 +1,7 @@
 {
   "name": "airbnb-listings-by-city",
   "title": "Airbnb Listings in 124 Cities and Regions (Inside Airbnb)",
-  "description": "How many Airbnb listings there are in 124 cities and regions, from London (92,000) and Paris (77,000) down to Pacific Grove, California (270), and how commercial they are: the share of whole homes, of listings run by hosts with several, of those available most of the year and of those with a licence number, plus listings by neighbourhood. In 13 of the 15 biggest markets, most listings belong to hosts with more than one. Summarised from Inside Airbnb's September to November 2026 snapshots.",
+  "description": "How many Airbnb listings there are in 124 cities and regions, from London (92,000) and Paris (77,000) down to Pacific Grove, California (270), and how commercial they are: the share of whole homes, of listings run by hosts with several, of those available on more than 90 days a year and of those with a licence field filled in, plus listings by neighbourhood. In 13 of the 15 biggest markets, most listings belong to hosts with more than one. Summarised from Inside Airbnb's September to November 2026 snapshots.",
   "status": "enriched",
   "version": "2026.12.12",
   "keywords": [
@@ -119,7 +119,7 @@
           {
             "name": "with_licence_percent",
             "type": "number",
-            "description": "Listings showing a licence or registration number. 0 where the place has no registration scheme. Percent of listings, 1 decimal."
+            "description": "Listings with the licence or registration field filled in (including \"Exempt\" and other notices). Percent of listings, 1 decimal. 0 where no listing fills it in."
           },
           {
             "name": "median_minimum_nights",
