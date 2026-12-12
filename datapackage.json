@@ -1,0 +1,228 @@
+{
+  "name": "airbnb-listings-by-city",
+  "title": "Airbnb Listings in 124 Cities and Regions (Inside Airbnb)",
+  "description": "How many Airbnb listings there are in 124 cities and regions, from London (92,000) and Paris (77,000) down to Pacific Grove, California (270), and how commercial they are: the share of whole homes, of listings run by hosts with several, of those available most of the year and of those with a licence number, plus listings by neighbourhood. In 13 of the 15 biggest markets, most listings belong to hosts with more than one. Summarised from Inside Airbnb's September to November 2026 snapshots.",
+  "status": "enriched",
+  "version": "2026.12.12",
+  "keywords": [
+    "Airbnb listings by city",
+    "number of Airbnb listings",
+    "Inside Airbnb",
+    "short-term rentals by city",
+    "Airbnb hosts with multiple listings",
+    "entire home Airbnb share",
+    "Airbnb by neighbourhood",
+    "Airbnb London Paris",
+    "short-term rental licences",
+    "holiday lets data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0: \"Inside Airbnb's publicly downloadable datasets are currently made available under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence\" (Inside Airbnb data policies). Credit Inside Airbnb.",
+      "path": "https://insideairbnb.com/data-policies/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Inside Airbnb: Get the data (summary listings.csv for each city, latest snapshot)",
+      "path": "https://insideairbnb.com/get-the-data/"
+    },
+    {
+      "title": "Inside Airbnb data policies (licence, credit)",
+      "path": "https://insideairbnb.com/data-policies/"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "cities",
+      "path": "data/cities.csv",
+      "title": "Airbnb listings by city or region",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string",
+            "description": "Place as Inside Airbnb names it: usually a city, sometimes a region or country (Sicily, Hawaii, New Zealand)."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Region or state, where given."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "snapshot_date",
+            "type": "date",
+            "description": "Date Inside Airbnb collected the listings."
+          },
+          {
+            "name": "listings",
+            "type": "integer",
+            "description": "Listings on Airbnb in the place on that date."
+          },
+          {
+            "name": "hosts",
+            "type": "integer",
+            "description": "Distinct hosts."
+          },
+          {
+            "name": "entire_homes",
+            "type": "integer",
+            "description": "Listings of a whole home or flat."
+          },
+          {
+            "name": "private_rooms",
+            "type": "integer",
+            "description": "Private-room listings."
+          },
+          {
+            "name": "shared_rooms",
+            "type": "integer",
+            "description": "Shared-room listings."
+          },
+          {
+            "name": "hotel_rooms",
+            "type": "integer",
+            "description": "Hotel-room listings."
+          },
+          {
+            "name": "entire_home_percent",
+            "type": "number",
+            "description": "Whole homes or flats as a percent of listings."
+          },
+          {
+            "name": "multi_listing_host_percent",
+            "type": "number",
+            "description": "Listings whose host has two or more listings in the place. Percent of listings, 1 decimal."
+          },
+          {
+            "name": "available_over_90_days_percent",
+            "type": "number",
+            "description": "Listings available on more than 90 of the next 365 days. Percent of listings, 1 decimal."
+          },
+          {
+            "name": "reviewed_last_12_months_percent",
+            "type": "number",
+            "description": "Listings with at least one review in the last 12 months (a sign of being rented). Percent of listings, 1 decimal."
+          },
+          {
+            "name": "with_licence_percent",
+            "type": "number",
+            "description": "Listings showing a licence or registration number. 0 where the place has no registration scheme. Percent of listings, 1 decimal."
+          },
+          {
+            "name": "median_minimum_nights",
+            "type": "number",
+            "description": "Median minimum stay, in nights."
+          }
+        ],
+        "primaryKey": [
+          "city",
+          "country"
+        ]
+      }
+    },
+    {
+      "name": "neighbourhoods",
+      "path": "data/neighbourhoods.csv",
+      "title": "Airbnb listings by neighbourhood",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string",
+            "description": "Place (as in cities)."
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country."
+          },
+          {
+            "name": "neighbourhood_group",
+            "type": "string",
+            "description": "Borough or district group, where Inside Airbnb uses one."
+          },
+          {
+            "name": "neighbourhood",
+            "type": "string",
+            "description": "Neighbourhood as Inside Airbnb names it (usually from local official boundaries)."
+          },
+          {
+            "name": "listings",
+            "type": "integer",
+            "description": "Listings."
+          },
+          {
+            "name": "entire_home_percent",
+            "type": "number",
+            "description": "Whole homes or flats as a percent of listings."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "multi-listing-hosts",
+      "title": "In 13 of the 15 biggest Airbnb markets, most listings belong to hosts with more than one",
+      "description": "Share of listings whose host has two or more listings in the same place, for the 15 places with at least 30,000 listings. Tokyo is highest at 92%; Paris (36%) and Ireland (49%) are the only ones under half.",
+      "resourceName": "cities",
+      "specType": "plot",
+      "spec": {
+        "height": 440,
+        "marginLeft": 120,
+        "x": {
+          "grid": true,
+          "domain": [
+            0,
+            100
+          ],
+          "label": "Listings run by hosts with two or more (%)"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "multi_listing_host_percent",
+            "y": "city",
+            "fill": "#111827",
+            "sort": "multi_listing_host_percent",
+            "filter": [
+              {
+                "field": "listings",
+                "gte": 30000
+              }
+            ]
+          },
+          {
+            "type": "ruleX",
+            "staticData": [
+              {
+                "x": 50
+              }
+            ],
+            "x": "x",
+            "stroke": "#8b929d",
+            "strokeDasharray": "4 3"
+          }
+        ]
+      }
+    }
+  ]
+}
