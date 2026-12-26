@@ -15,10 +15,16 @@ def pct(a, b):
     return round(100 * a / b, 1) if b else ''
 
 
+# Names garbled another way in the source (Bergamo's letter is lost altogether)
+ODD = {'Alm\ufffd': 'Almè', 'D\x9abling': 'Döbling', 'F\x9fnfhaus': 'Fünfhaus', 'W\x8ahring': 'Währing', 'CITT\x85': 'CITTÀ'}
+
+
 def mend(name):
     """Repairs names Inside Airbnb's files hold as UTF-8 read in the wrong encoding (GuipÃºzcoa -> Guipúzcoa)."""
+    for bad, good in ODD.items():
+        name = name.replace(bad, good)
     if not re.search('[ÃÂÅÄâ]', name):
-        return name.replace('Alm\ufffd', 'Almè')  # Bergamo: the letter is lost in the source
+        return name
     raw = b''
     for ch in name:
         try:
