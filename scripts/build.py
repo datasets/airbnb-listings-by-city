@@ -16,7 +16,7 @@ def pct(a, b):
 
 
 # Names garbled another way in the source (Bergamo's letter is lost altogether)
-ODD = {'Alm\ufffd': 'Almè', 'D\x9abling': 'Döbling', 'F\x9fnfhaus': 'Fünfhaus', 'W\x8ahring': 'Währing', 'CITT\x85': 'CITTÀ'}
+ODD = {'Alm\ufffd': 'Almè', 'D\x9abling': 'Döbling', 'F\x9fnfhaus': 'Fünfhaus', 'W\x8ahring': 'Währing', 'Landstra§e': 'Landstraße', 'CITT\x85': 'CITTÀ'}
 
 
 def mend(name):
