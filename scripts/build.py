@@ -4,7 +4,7 @@ python3 scripts/build.py <download dir>
 Checks every file against archive/cities.csv (SHA-256). Publishes only counts and shares, no
 host names or listing-level records.
 """
-import collections, csv, hashlib, io, os, statistics, sys
+import collections, csv, hashlib, io, os, re, statistics, sys
 
 src = sys.argv[1]
 cities = list(csv.DictReader(open('archive/cities.csv', encoding='utf-8')))
@@ -13,6 +13,24 @@ city_rows, hood_rows = [], []
 
 def pct(a, b):
     return round(100 * a / b, 1) if b else ''
+
+
+def mend(name):
+    """Repairs names Inside Airbnb's files hold as UTF-8 read in the wrong encoding (GuipÃºzcoa -> Guipúzcoa)."""
+    if not re.search('[ÃÂÅÄâ]', name):
+        return name.replace('Alm\ufffd', 'Almè')  # Bergamo: the letter is lost in the source
+    raw = b''
+    for ch in name:
+        try:
+            raw += ch.encode('cp1252')
+        except UnicodeEncodeError:
+            if ord(ch) > 255:
+                return name
+            raw += bytes([ord(ch)])
+    try:
+        return raw.decode('utf-8')
+    except UnicodeDecodeError:
+        return name
 
 
 for c in cities:
@@ -44,7 +62,7 @@ for c in cities:
     for r in L:
         hoods[(r['neighbourhood_group'], r['neighbourhood'])].append(r)
     for (g, h), rs in sorted(hoods.items()):
-        hood_rows.append({'city': c['city'], 'country': c['country'], 'neighbourhood_group': g, 'neighbourhood': h,
+        hood_rows.append({'city': c['city'], 'country': c['country'], 'neighbourhood_group': mend(g), 'neighbourhood': mend(h),
                           'listings': len(rs),
                           'entire_home_percent': pct(sum(1 for r in rs if r['room_type'] == 'Entire home/apt'), len(rs))})
 
