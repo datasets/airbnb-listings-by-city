@@ -3,7 +3,7 @@ How many homes in a city are on Airbnb, and how many of them are run like a busi
 ## What stands out
 
 - **London has the most listings, 92,000**, ahead of Paris (77,000), Sicily (57,000), New Zealand (53,000) and Puglia (48,000).
-- **Most listings belong to hosts with more than one.** In 13 of the 15 biggest markets that share is over half, from 55% in London to 92% in Tokyo; Paris (36%) and Ireland (49%) are the exceptions. Across all 124 places it is over half in 103.
+- **Most listings belong to hosts with more than one.** In 13 of the 15 biggest markets that share is over half, from 53% in New Zealand to 92% in Tokyo; Paris (36%) and Ireland (49%) are the exceptions. Across all 124 places it is over half in 103.
 - **Most listings are whole homes**: three quarters or more in 80 of the 124 places. Hong Kong (38%) and Singapore (38%) are the exceptions, with mostly rooms.
 - **Licence fields depend on local rules**: 96% of Amsterdam listings fill one in and 80% in Paris, but 17% in New York City and none in London, which has no registration scheme. The field includes exemptions and notices ("Exempt", mobility-lease notices in Paris), so it is not a measure of compliance.
 
