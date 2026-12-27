@@ -1,7 +1,7 @@
 {
   "name": "airbnb-listings-by-city",
   "title": "Airbnb Listings in 124 Cities and Regions (Inside Airbnb)",
-  "description": "How many Airbnb listings there are in 124 cities and regions, from London (92,000) and Paris (77,000) down to Pacific Grove, California (270), and how commercial they are: the share of whole homes, of listings run by hosts with several, of those available on more than 90 days a year and of those with a licence field filled in, plus listings by neighbourhood. In 13 of the 15 biggest markets, most listings belong to hosts with more than one. Summarised from Inside Airbnb's September to November 2026 snapshots.",
+  "description": "Florence has more Airbnb listings than Berlin: 13,600 against 12,400. How many Airbnb listings there are in 124 cities and regions, from London (92,000) and Paris (77,000) down to Pacific Grove, California (270), and how commercial they are: the share of whole homes, of listings run by hosts with several, of those available on more than 90 days a year and of those with a licence field filled in, plus listings by neighbourhood. In 13 of the 15 biggest markets, most listings belong to hosts with more than one. Summarised from Inside Airbnb's September to November 2026 snapshots.",
   "status": "enriched",
   "version": "2026.12.12",
   "keywords": [

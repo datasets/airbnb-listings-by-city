@@ -1,4 +1,4 @@
-How many homes in a city are on Airbnb, and how many of them are run like a business? This dataset counts the Airbnb listings in 124 cities and regions in 37 countries, 1.7 million listings in all, with the share that are whole homes, run by hosts with several listings, available on more than 90 days of the next year, recently reviewed and with a licence field filled in, and the count in each of 7,300 neighbourhoods. It summarises Inside Airbnb's latest snapshots, taken between September and November 2026.
+Florence has more Airbnb listings than Berlin: 13,600 against 12,400. This dataset counts the Airbnb listings in 124 cities and regions in 37 countries, 1.7 million listings in all, with the share that are whole homes, run by hosts with several listings, available on more than 90 days of the next year, recently reviewed and with a licence field filled in, and the count in each of 7,300 neighbourhoods. It summarises Inside Airbnb's latest snapshots, taken between September and November 2026.
 
 ## What stands out
 
